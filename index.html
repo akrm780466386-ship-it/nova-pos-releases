@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="NOVA POS | نوفا بوس">
 <meta name="twitter:description" content="تطبيق نقاط بيع للأندرويد. Point-of-sale app for Android.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"NOVA POS","alternateName":"نوفا بوس","applicationCategory":"BusinessApplication","operatingSystem":"Android 8.0+","description":"Offline point-of-sale app for Android: sales, invoices, customers, expenses and reports. تطبيق نقاط بيع للأندرويد.","inLanguage":["ar","en"],"url":"https://akrm780466386-ship-it.github.io/nova-pos-releases/","downloadUrl":"https://github.com/akrm780466386-ship-it/nova-pos-releases/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"أكرم الحيدري","alternateName":"Akram Al-Haidari"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Hesabi Yemen","alternateName":"حسابي يمن","applicationCategory":"BusinessApplication","operatingSystem":"Android 8.0+","description":"Offline point-of-sale app for Android: sales, invoices, customers, expenses and reports. تطبيق نقاط بيع للأندرويد.","inLanguage":["ar","en"],"url":"https://akrm780466386-ship-it.github.io/nova-pos-releases/","downloadUrl":"https://github.com/akrm780466386-ship-it/nova-pos-releases/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"أكرم الحيدري","alternateName":"Akram Al-Haidari"}}</script>
 <meta name="theme-color" content="#15191E">
 <style>
 :root{--bg:#f4f7f6;--card:#fff;--text:#14181d;--muted:#5b6770;--accent:#1fa974;--on:#fff;--line:#dde5e2}
@@ -101,5 +101,13 @@ if(a){document.getElementById('dl').href=a.browser_download_url;var v=(j.tag_nam
 }).catch(function(){})}catch(e){}
 })();
 </script>
+<script>
+// A password-recovery link lands here with the token in the URL fragment.
+// Hand it to the reset page, fragment intact.
+if (location.hash.indexOf("access_token=") !== -1) {
+  location.replace("reset.html" + location.hash);
+}
+</script>
 </body>
 </html>
+
