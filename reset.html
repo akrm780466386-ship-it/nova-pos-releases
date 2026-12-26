@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تعيين كلمة مرور جديدة — حسابي يمن</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#14181b; color:#e8ecef; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+  .wrap { max-width: 460px; margin: 0 auto; padding: 32px 18px 48px; }
+  h1 { font-size: 1.35rem; margin: 0 0 6px; }
+  p { color:#9aa6ad; line-height:1.7; font-size:.95rem; }
+  .card { background:#1c2226; border:1px solid #2a3238; border-radius:14px; padding:18px; margin-top:18px; }
+  label { display:block; margin:12px 0 6px; font-size:.9rem; color:#c3ccd2; }
+  input { width:100%; box-sizing:border-box; padding:12px; border-radius:10px; border:1px solid #2f383f; background:#12171a; color:#e8ecef; font-size:1rem; }
+  button { width:100%; margin-top:16px; padding:13px; border:0; border-radius:10px; background:#1f9d6b; color:#fff; font-size:1rem; font-weight:600; }
+  button:disabled { opacity:.55; }
+  .msg { margin-top:14px; padding:12px; border-radius:10px; font-size:.92rem; display:none; }
+  .ok { background:#123326; color:#8ff0bd; display:block; }
+  .err { background:#3a1a1a; color:#ffb3b3; display:block; }
+  a { color:#5fd6a4; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>تعيين كلمة مرور جديدة</h1>
+  <p>لتطبيق حسابي يمن. اكتب كلمة المرور الجديدة مرتين، ثم افتح التطبيق وسجّل الدخول بها.</p>
+
+  <div class="card" id="form-card">
+    <label for="p1">كلمة المرور الجديدة</label>
+    <input id="p1" type="password" autocomplete="new-password" minlength="6">
+    <label for="p2">أعد كتابتها</label>
+    <input id="p2" type="password" autocomplete="new-password" minlength="6">
+    <button id="go">حفظ كلمة المرور</button>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <p id="hint" style="display:none">افتح الرابط من رسالة الاستعادة التي وصلتك، فهو يحتوي على التصريح اللازم. هذا الصفحة لا تعمل بدونه.</p>
+</div>
+
+<script>
+const SUPABASE_URL = "https://meoeruffecwsqhgtadud.supabase.co";
+const API_KEY = "sb_publishable_HbxTNa4ZXZhjyzBNVnp3mw_uyprFoDF";
+const msg = document.getElementById("msg");
+const show = (text, kind) => { msg.textContent = text; msg.className = "msg " + kind; };
+
+function readToken() {
+  const hash = location.hash.startsWith("#") ? location.hash.slice(1) : "";
+  const params = new URLSearchParams(hash);
+  let token = params.get("access_token");
+  if (!token) {
+    const q = new URLSearchParams(location.search);
+    token = q.get("access_token") || q.get("token");
+  }
+  return token;
+}
+
+const token = readToken();
+if (!token) {
+  document.getElementById("form-card").style.display = "none";
+  document.getElementById("hint").style.display = "block";
+}
+
+document.getElementById("go").addEventListener("click", async () => {
+  const p1 = document.getElementById("p1").value;
+  const p2 = document.getElementById("p2").value;
+  if (p1.length < 6) return show("كلمة المرور قصيرة: ٦ أحرف على الأقل.", "err");
+  if (p1 !== p2) return show("الكلمتان غير متطابقتين.", "err");
+  const btn = document.getElementById("go");
+  btn.disabled = true;
+  try {
+    const res = await fetch(SUPABASE_URL + "/auth/v1/user", {
+      method: "PUT",
+      headers: {
+        "apikey": API_KEY,
+        "Authorization": "Bearer " + token,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ password: p1 })
+    });
+    if (!res.ok) {
+      const body = await res.text();
+      throw new Error(res.status + " " + body.slice(0, 120));
+    }
+    history.replaceState(null, "", location.pathname);
+    document.getElementById("form-card").innerHTML =
+      '<div class="msg ok" style="display:block">تم تعيين كلمة المرور. افتح تطبيق حسابي يمن وسجّل الدخول بكلمة المرور الجديدة.</div>';
+  } catch (e) {
+    btn.disabled = false;
+    show("لم تنجح العملية. الرابط قد يكون منتهيًا — اطلب رسالة استعادة جديدة من التطبيق. (" + e.message + ")", "err");
+  }
+});
+</script>
+</body>
+</html>
