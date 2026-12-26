@@ -55,13 +55,18 @@ function readToken() {
   return token;
 }
 
-const token = readToken();
-if (!token) {
-  document.getElementById("form-card").style.display = "none";
-  document.getElementById("hint").style.display = "block";
+function syncForm() {
+  const t = readToken();
+  document.getElementById("form-card").style.display = t ? "block" : "none";
+  document.getElementById("hint").style.display = t ? "none" : "block";
+  return t;
 }
+syncForm();
+window.addEventListener("hashchange", syncForm);
 
 document.getElementById("go").addEventListener("click", async () => {
+  const token = readToken();
+  if (!token) return show("الرابط لا يحتوي على تصريح الاستعادة. اطلب رسالة جديدة من التطبيق.", "err");
   const p1 = document.getElementById("p1").value;
   const p2 = document.getElementById("p2").value;
   if (p1.length < 6) return show("كلمة المرور قصيرة: ٦ أحرف على الأقل.", "err");
